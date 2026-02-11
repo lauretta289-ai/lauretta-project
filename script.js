@@ -88,3 +88,37 @@ backToTopBtn.addEventListener("click", () => {
     behavior: "smooth"
   });
 });
+
+
+const form = document.getElementById("contactForm");
+const responseMessage = document.getElementById("responseMessage");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); // Prevent page reload
+
+  const formData = {
+    name: form.name.value,
+    email: form.email.value,
+    message: form.message.value
+  };
+
+
+  try {
+    const res = await fetch("http://localhost:5000/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData)
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      responseMessage.textContent = "Message sent successfully! 🎉";
+      form.reset();
+    } else {
+      responseMessage.textContent = "Something went wrong.";
+    }
+  } catch (err) {
+    responseMessage.textContent = "Error sending message. Try again.";
+    console.error(err);
+  }
+});
