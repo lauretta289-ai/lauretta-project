@@ -491,7 +491,7 @@ body {
   color: #ccc;
 }
 
-/* ==================== RESPONSIVE ==================== */
+/* RESPONSIVE */
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
@@ -677,4 +677,32 @@ main {
   margin-top: 15px;
   font-weight: bold;
   color: green;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .nav ul li {
+    margin: 10px 0;
+  }
+
+  .auth-buttons {
+    margin-top: 15px;
+  }
+
+  #contact {
+    width: 90%;
+    padding: 20px;
+  }
+
 }
